@@ -125,7 +125,7 @@ The edited prototype was served locally and driven in Chrome after every batch w
 
 ## Full scenario run (RT-01 to RT-172, E2E-01 to E2E-16)
 
-Full results: . Test scripts: . Result of the latest full run on this branch:
+Full results are in SCENARIO_RESULTS.md. Test scripts are in the scenario-tests folder. Result of the latest full run on this branch:
 
 | | PASS | PARTIAL | FAIL | GAP |
 |---|---|---|---|---|
