@@ -146,6 +146,11 @@ function readiness(c,D){D=D||derive(c);const items=[];
  items.push({ok:c.staff.filter(s=>['doctor','nurse','pharm'].includes(s.role)).every(s=>s.verified),n:9,t:'Doctors, nurses and pharmacists verified'});
  items.push({ok:D.licences.every(l=>c.legal[l.k]&&c.legal[l.k].no&&c.legal[l.k].exp&&!c.legal[l.k].pending),n:5,t:'Every licence has a number, a document and a validity date'});
  items.push({ok:c.compliance.owner&&c.compliance.privacy&&c.compliance.terms,n:12,t:'Owner accepted responsibility, privacy and platform terms'});
+ const cat=c.catalogue||{},badCat=Object.keys(cat).flatMap(k=>cat[k].map(i=>({k,i}))).filter(x=>!String(x.i.name||'').trim()||x.i.name==='New item'||!(Number(x.i.price)>=0)||Number(x.i.price)>100000);
+ items.push({ok:badCat.length===0,n:8,t:'Catalogue: every item has a real name and a price of 0 or more'+(badCat.length?' ('+badCat.length+' to fix)':'')});
+ items.push({ok:c.staff.filter(s=>['doctor','nurse','pharm'].includes(s.role)).every(s=>String(s.council||'').trim().length>2),n:9,t:'Doctors, nurses and pharmacists have a council registration number'});
+ items.push({ok:!!(c.profile.phone&&/^\d{6}$/.test(String(c.profile.pincode||''))&&c.profile.city),n:2,t:'Clinic profile has a phone, a city and a 6-digit pincode'});
+ items.push({ok:!!String(c.compliance.owner||'').trim()&&String(c.compliance.owner).trim().length>2,n:12,t:'Compliance signer name is recorded'});
  return items}
 function audit(c,what,detail){c.audit.unshift({t:new Date().toLocaleString([],{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),what,detail:detail||''})}
 function impact(before,after){const b=derive(before),a=derive(after),d=[];const diff=(l,x,y)=>{const add=y.filter(i=>!x.includes(i)),rem=x.filter(i=>!y.includes(i));if(add.length)d.push({l,add});if(rem.length)d.push({l,rem})};

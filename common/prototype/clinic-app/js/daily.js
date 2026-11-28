@@ -36,7 +36,7 @@ V.daily=(C,role,view,param)=>{const D=C.D,c=C.cfg,vs=C.visits;const base=`/clini
  if(view==='billing')return billingHome(C,role);
  if(view==='checkout')return`<h1>Check-out</h1><p class="muted">Handout, follow-up and feedback. Follow-up trigger: ${c.sw.post.follow==='alert'?'reception alert to book':'automatic reminder 3 days before'}.</p>${list(C,mine.filter(v=>v.stage==='checkout'),role)}`;
  if(view==='handover')return`<h1>Handover (SBAR)</h1><div class="card"><b>Auto-built summary</b><p>${mine.length} patients open · ${mine.filter(v=>v.hold).length} on hold · ${mine.filter(v=>v.stage==='orders').length} orders pending.</p>${btn('noop','Acknowledge as incoming',{c:'s p'})}</div>`;
- return'<p>Unknown screen.</p>'};
+ return`<div class="alert red"><b>Page not found.</b> This screen does not exist for this role.</div>${lk('/clinic/'+C.id+'/'+role+'/home','Back to the home screen','btn s')}`};
 
 function home(C,role){const D=C.D,c=C.cfg,vs=C.visits,open=vs.filter(v=>!v.closed);const base=`/clinic/${C.id}/${role}/`;const rn=(D.roles.find(r=>r.id===role)||{}).name;const Q={front:'Who needs to go where next?',nurse:'What needs my attention now?',doctor:'What do I need to know and decide?',lab:'Which specimen needs action next?',pharm:'Which prescription needs action?',billing:'Is this visit financially complete?'}[role]||'';
  const head=`<div class="q"><small>${esc(rn)}</small><h1>${Q}</h1></div>`;let b='';
@@ -69,7 +69,7 @@ ACT.bkIn=d=>{const C=APP.C,b=C.bookings.find(x=>x.id===d.id);let pid=b.pid;if(!p
 ACT.closeDesk=()=>{const C=APP.C;const blocked=C.visits.filter(v=>!v.closed&&['reg','verify','fee'].includes(v.stage));blocked.forEach(v=>v.noShow=true);C.dayClosed=true;audit(C.cfg,'Desk closed','No-shows marked; open list to next shift and billing');toast('Desk closed: no-shows marked, the open list goes to the next shift and billing.');render()};
 
 /* ---------- the patient workspace: one hub per visit ---------- */
-function workspace(C,role,vid){const v=vOf(C,vid),c=C.cfg,D=C.D;if(!v)return'<p>Visit not found.</p>';const p=C.pat(v.pid);const B=blockers(C,v);const duty=dutyOf(C,v);const can=holds(C,role,duty)||role==='doctor'&&['consult','called','signed','results'].includes(v.stage);
+function workspace(C,role,vid){const v=vOf(C,vid),c=C.cfg,D=C.D;if(!v)return`<div class="alert red"><b>Visit not found.</b> It may have been closed or the address is wrong.</div>${lk('/clinic/'+C.id+'/'+role+'/queue','Back to the queue','btn s')}`;const p=C.pat(v.pid);const B=blockers(C,v);const duty=dutyOf(C,v);const can=holds(C,role,duty)||role==='doctor'&&['consult','called','signed','results'].includes(v.stage);
  let act='';const k=v.stage;
  if(k==='reg'||k==='verify')act=consentPanel(C,v,can);
  else if(k==='fee')act=`<div class="card"><h3>Collect the registration fee</h3><p class="muted">Policy: ${c.sw.reg.fee}. UPI shows only the clinic name, amount and QR.</p><div class="row"><select id="fm">${c.sw.bill.methods.map(m=>`<option>${m}</option>`).join('')}</select><input id="fa" type="number" value="${(C.cat('regfee')[0]||{price:50}).price}" style="width:110px">${btn('feePay','Collect',{c:'p',dis:!can})}</div></div>`;

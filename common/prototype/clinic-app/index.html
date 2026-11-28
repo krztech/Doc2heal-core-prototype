@@ -1,7 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoctoHeal Clinic App</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23007a6c%27/%3E%3Cpath d=%27M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z%27 fill=%27white%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a href="#main" class="skip" onclick="var m=document.getElementById('main');if(m){m.setAttribute('tabindex','-1');m.focus();}return false;">Skip to main content</a>
 <div id="app"></div>
 <script src="js/engine.js"></script>
 <script src="js/data.js"></script>
@@ -18,3 +26,5 @@
 APP.clinics=['group','solo','poly','minimal'].map(k=>{const C=makeClinic(k);C.sample=true;return C});
 render();
 </script>
+</body>
+</html>

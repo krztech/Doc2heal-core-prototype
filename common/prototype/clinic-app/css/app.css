@@ -59,3 +59,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;back
 .ferr{color:var(--red,#b3261e);font-size:12px;min-height:0}.ferr:empty{display:none}[aria-invalid=true]{border-color:var(--red,#b3261e)!important}tr[draggable=true]{cursor:grab}
 @media print{.top,.side,.bn,.btn,.tb,.toast,.crumb,nav{display:none!important}.wrap{display:block!important}main{margin:0!important;padding:0!important;max-width:none!important}body{background:#fff!important;color:#000!important}.card,.tw{break-inside:avoid;box-shadow:none!important}a{color:#000!important;text-decoration:none}}
 .grip{cursor:grab;color:#889;margin-right:4px}.legend li{margin:3px 0}
+
+/* v2 review fixes: skip link, touch targets, wrapping, mobile menu, print header, status marks */
+.skip{position:absolute;left:-9999px;top:0;background:#003d36;color:#fff;padding:10px 14px;z-index:100}
+.skip:focus{left:8px;top:8px}
+main,.card,td,th,.row,.alert{overflow-wrap:anywhere}
+.logo{color:var(--tealtext,#007a6c)}
+@media (max-width:860px){
+ .btn,.nav,.bn a,.bn summary,select,input,button{min-height:44px}
+ .chip,.crumb a{padding-top:10px;padding-bottom:10px}
+ .bn{display:flex}
+ .bn details{position:relative;flex:1}
+ .bn summary{display:flex;align-items:center;justify-content:center;list-style:none;cursor:pointer}
+ .bn details[open] .moremenu{position:absolute;right:0;bottom:100%;background:var(--surface,#fff);border:1px solid var(--line,#ccd);border-radius:8px;min-width:200px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+ .moremenu a{display:block;padding:12px 14px}
+}
+.done-mark::before{content:"\2713 ";font-weight:700}
+.print-only{display:none}
+@media print{.print-only{display:block!important;font-size:1.3em;font-weight:700;margin-bottom:8px}.stages,.log,.paybox{display:none!important}}
