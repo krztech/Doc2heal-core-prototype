@@ -92,6 +92,8 @@ function derive(c){
   {id:'online',label:'Online bookings',duty:'booking',ok:sw.arrival.mode!=='walkin'&&(sw.arrival.channels.includes('website')||sw.arrival.channels.includes('whatsapp'))},
   {id:'queue',label:'Queue board',duty:'queue'},
   {id:'fees',label:'Fees',duty:'fee',ok:sw.reg.fee!=='none'},
+  {id:'requests',label:'Requests',duty:'billing',ok:sw.bill.on},
+  {id:'requests',label:'Requests',duty:'fee',ok:sw.bill.on},
   {id:'triage',label:'Triage',duty:'triage',ok:sw.triage.on},
   {id:'orders',label:'Nurse orders',duty:sw.proc.on?'procedures':'specimen',ok:sw.proc.on||(labRoute&&sw.inv.collection==='station')},
   {id:'consult',label:'Consultations',duty:'consult'},
