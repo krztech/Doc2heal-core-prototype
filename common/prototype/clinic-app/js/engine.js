@@ -129,6 +129,8 @@ function derive(c){
  if(sw.pharm.on){L.push({k:'drug',n:'Retail drug licence',g:'B',why:'Pharmacy on'},{k:'pharmreg',n:"Supervising pharmacist's registration",g:'B',why:'Pharmacy on'})}
  if(inhouse)L.push({k:'cea',n:'Laboratory registration (CEA)',g:'B',why:'In-house lab on'});
  if(sw.inv.modality.includes('imaging')&&labRoute){L.push({k:'pcpndt',n:'PCPNDT registration',g:'B',why:'Ultrasound in house'},{k:'aerb',n:'AERB equipment licence',g:'B',why:'X-ray or CT in house'})}
+ L.push({k:'pan',n:'PAN of the clinic or owner',g:'C',why:'Always asked (tax and payouts)'});
+ if(c.template==='group'||c.template==='multi'||sw.proc.on)L.push({k:'fire',n:'Fire safety no-objection certificate',g:'B',why:'Group, multi-branch or procedures'});
  if(sw.bill.on){L.push({k:'gstin',n:'Clinic GSTIN'+(c.template==='multi'?' (per branch)':''),g:'C',why:'Billing on with GST'})}
  if(sw.reg.abdm)L.push({k:'hfr',n:'ABDM Health Facility Registry details',g:'B',why:'ABDM enabled'});
  // documents the clinic prints or collects

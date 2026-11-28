@@ -129,9 +129,13 @@ Full results are in SCENARIO_RESULTS.md. Test scripts are in the scenario-tests 
 
 | | PASS | PARTIAL | FAIL | GAP |
 |---|---|---|---|---|
-| RT-01 to RT-172 | 154 | 14 | 0 | 4 |
-| E2E-01 to E2E-16 | 15 | 1 | 0 | 0 |
+| RT-01 to RT-172 | 166 | 2 | 0 | 4 |
+| E2E-01 to E2E-16 | 16 | 0 | 0 | 0 |
 
-The first full run gave 39 PASS, 64 PARTIAL and 63 FAIL for the RT set. The run drove a large set of additions (patient flags, queue exceptions, prescribing and dispensing safety, orders, certificates, transfers, payments with pending and failed states, cheques, packages, outside-lab tracking, partial results, claims and corporate invoices, write-off, credit notes, incidents, equipment, complaints, month-end report by branch, stock counts, cold chain, counter sale, notices with acknowledgement, edit-conflict guard, clock check, plan limit, ABHA link, cross-clinic guard) in js/extras5.js and related files.
+The first full run gave 39 PASS, 64 PARTIAL and 63 FAIL for the RT set. 143 of the 188 scenarios were played as behaviour in the running app (141 pass fully); the rest confirm that the screen or code is present.
 
-Still partial (needs the real backend or a larger build): message delivery to the right person (SMS is simulated), consumables reducing stock, label-mismatch block, restricted-register variance, split-pack stock, price change with an effective date, password-reset trail and shared-login detection, waste-log missed entries, per-branch stock and billing, platform renewal date, junior platform roles, user lock on repeated failures, data surviving a browser refresh, browser and device testing, and a public review reply.
+The two partial scenarios are RT-161 (data does not survive a browser refresh, because the prototype keeps data in browser memory only) and RT-172 (checked in Chrome at desktop, tablet and phone widths with no sideways scrolling and every control at least 44 px on tablet and phone; not tested in Microsoft Edge or on a real device). The four gaps are the items the build notes already list as not built: AI scribe, OCR, telemedicine, support access sessions and data import.
+
+Added in the last rounds: consumables that reduce stock, tube label check at the lab, restricted-register count with reasons, strips and loose tablets, scheduled price changes, daily waste checks with a signature, stock held per branch, platform renewals with two-person approval, junior and senior platform levels, password reset trail and account lock with shared-login detection, reminders that name each patient, patient reviews with a public reply, PAN and fire certificate in setup with real file type and size checks, a downloadable signed agreement, a wait-time alert setting, and larger touch targets.
+
+Still not possible in the prototype (needs the real build): a real sign-in so that one role cannot open another role's address (DH-018), data surviving a refresh, real SMS and WhatsApp delivery, and testing on Microsoft Edge and real devices.

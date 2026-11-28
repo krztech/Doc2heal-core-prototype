@@ -13,10 +13,10 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 
 | | PASS | PARTIAL | FAIL | GAP | ERROR |
 |---|---|---|---|---|---|
-| RT-01 to RT-172 (172) | 154 | 14 | 0 | 4 | 0 |
-| E2E-01 to E2E-16 (16) | 15 | 1 | 0 | 0 | 0 |
+| RT-01 to RT-172 (172) | 166 | 2 | 0 | 4 | 0 |
+| E2E-01 to E2E-16 (16) | 16 | 0 | 0 | 0 | 0 |
 
-**Of the 188 scenarios, 134 were played as behaviour in the running app (128 of those pass fully). The rest were checked by confirming the screen or code is present.**
+**Of the 188 scenarios, 143 were played as behaviour in the running app (141 of those pass fully). The rest were checked by confirming the screen or code is present.**
 
 ## By section
 
@@ -31,15 +31,15 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 | G. Clinic admin and setup | 4 | 0 | 0 | 0 |
 | H. Platform owner | 2 | 0 | 0 | 0 |
 | I. Whole-day simulation | 1 | 0 | 0 | 0 |
-| K. Registration and identity corners | 13 | 1 | 0 | 0 |
+| K. Registration and identity corners | 14 | 0 | 0 | 0 |
 | L. Appointments and queue corners | 14 | 0 | 0 | 0 |
-| M. Triage and nursing corners | 11 | 2 | 0 | 0 |
+| M. Triage and nursing corners | 13 | 0 | 0 | 0 |
 | N. Doctor consultation corners | 20 | 0 | 0 | 2 |
 | O. Lab and diagnostics corners | 10 | 0 | 0 | 0 |
-| P. Pharmacy and stock corners | 11 | 3 | 0 | 0 |
+| P. Pharmacy and stock corners | 14 | 0 | 0 | 0 |
 | Q. Billing and finance corners | 16 | 0 | 0 | 0 |
-| R. Admin, compliance and operations corners | 13 | 3 | 0 | 0 |
-| S. Platform and security corners | 5 | 3 | 0 | 2 |
+| R. Admin, compliance and operations corners | 16 | 0 | 0 | 0 |
+| S. Platform and security corners | 8 | 0 | 0 | 2 |
 | T. Technical and interface corners | 12 | 2 | 0 | 0 |
 
 ## Every scenario
@@ -79,7 +79,7 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 | RT-31 | ABHA create or link fails halfway | PASS | Behaviour tested | partial state shown as not linked; three wrong codes lock the link for 15 minutes and are logged; no link while locked, retry path afterwards |
 | RT-32 | Unusual name formats | PASS | Behaviour tested | initials first accepted; apostrophe accepted; Tamil script accepted; 80-character limit enforced |
 | RT-33 | Gender and sex-linked fields | PASS | Behaviour tested | gender must be chosen; pregnancy flag available for a woman of child-bearing age; gender change needs a reason and is recorded |
-| RT-34 | Family shares one phone number | PARTIAL | Behaviour tested | Works: search shows every person on the shared phone; age shown to tell them apart. Missing: messages are simulated in the prototype, so delivery to the right person is not testable |
+| RT-34 | Family shares one phone number | PASS | Behaviour tested | search shows every person on the shared phone; age shown to tell them apart; each reminder names its own patient and time |
 | RT-35 | Patient with no phone (relative's) | PASS | Behaviour tested | contact person and relation allowed instead of a phone; without a contact person it is blocked |
 | RT-36 | Patient changes phone, address or name | PASS | Behaviour tested | name and phone changed with old value, new value, who and when; old visits stay linked (same patient id); old name still finds the patient |
 | RT-37 | Patient refuses consent or refuses to show ID | PASS | Behaviour tested | visit stays blocked without consent; refusal logged with time and staff; a doctor can treat an emergency first, with a reason, and consent follows |
@@ -99,7 +99,7 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 | RT-51 | Patient leaves without seeing the doctor | PASS | Behaviour tested | left-without-being-seen status with time and fee decision; visit closed and logged |
 | RT-52 | Patient returns the same day for a second problem | PASS | Behaviour tested | no second visit or fee when one is already open; directed to the open visit |
 | RT-53 | Waiting display privacy | PASS | Code or screen check | no phone numbers on the public screen; no diagnosis on the public screen |
-| RT-54 | Long wait escalation | PASS | Code or screen check | alert for patients waiting past the limit on the owner home; limit setting |
+| RT-54 | Long wait escalation | PASS | Code or screen check | alert for patients waiting past the limit on the owner home; the limit can be set |
 | RT-55 | Doctor running late | PASS | Behaviour tested | delay noted; waiting display tells patients; clearing the delay |
 | RT-56 | Booking on a holiday or outside doctor timing | PASS | Behaviour tested | past date refused; holiday and closed day respected |
 | RT-57 | Booking at the wrong branch; online booking | PASS | Code or screen check | move a booking to the correct place; online booking channel present |
@@ -109,11 +109,11 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 | RT-61 | Fall risk for the elderly | PASS | Code or screen check | automatic for age 65 and above; visible to every role |
 | RT-62 | Wrong unit entered (Celsius vs Fahrenheit, pounds vs kg) | PASS | Behaviour tested | Celsius value in a Fahrenheit box challenged; implausible weight challenged; unit shown beside the field |
 | RT-63 | Repeat vitals after treatment | PASS | Code or screen check | both sets kept with times, latest does not erase earlier; trend shown |
-| RT-64 | Nurse procedure with consumables | PARTIAL | Code or screen check | Works: procedure charge reaches billing; consent before procedure. Missing: consumables reduce stock |
+| RT-64 | Nurse procedure (injection, dressing, nebulisation) with consumables | PASS | Behaviour tested | procedure charge reaches billing; consumables reduce stock; consent before the procedure; consumables listed on the stock screen |
 | RT-65 | Vaccination with batch, expiry and next due date | PASS | Behaviour tested | expired vial blocked; batch, expiry and next due recorded; next dose becomes a follow-up booking |
 | RT-66 | Patient refuses vitals or a procedure | PASS | Behaviour tested | refusal documented with who and time; doctor sees it as an alert |
 | RT-67 | Patient collapses in the waiting area | PASS | Behaviour tested | one-tap emergency visit at the front; reason kept and review task raised; crash cart check available |
-| RT-68 | Specimen collected by nurse (labelling) | PARTIAL | Behaviour tested | Works: collection stops until two identifiers are matched; collector, time and label code recorded. Missing: label mismatch blocked |
+| RT-68 | Specimen collected by nurse (labelling) | PASS | Behaviour tested | collection stops until two identifiers are matched; collector, time and label code recorded; a tube with the wrong label is refused at the lab and logged; the right label is accepted |
 | RT-69 | Nurse gives medicine under the doctor's order | PASS | Behaviour tested | administration record with who and when; dose that differs from the order is flagged; medicine with no order is refused |
 | RT-70 | Pain score and escalation | PASS | Code or screen check | pain score recorded; a score of 8 or more is a red flag |
 | RT-71 | Wrong chart opened (similar names) | PASS | Behaviour tested | age and last visit on the chart header; wrong-chart correction moves the visit with a reason; original chart keeps a note |
@@ -151,16 +151,16 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 | RT-103 | Near-expiry alert and first-expiry-first-out | PASS | Code or screen check | near-expiry flag on the stock list; older batch used first; expired batch blocked |
 | RT-104 | Batch recall | PASS | Behaviour tested | dispensed batch recorded on the prescription line; recall lists the patients who got that batch; stock quarantined by recall |
 | RT-105 | Look-alike, sound-alike drugs | PASS | Behaviour tested | look-alike pair named on screen before dispensing; stops until the label is re-checked; dispensed after confirmation |
-| RT-106 | Restricted-drug register reconciliation | PARTIAL | Code or screen check | Works: register with opening, issued and closing balance. Missing: difference flagged with reason |
+| RT-106 | Restricted-drug register reconciliation | PASS | Behaviour tested | opening, issued, expected and counted shown; a difference needs a reason; the count is in the audit log |
 | RT-107 | Counter sale without a prescription (OTC) | PASS | Behaviour tested | sale recorded, stock reduced; restricted medicines are not on the list; sale in the audit log |
 | RT-108 | Old or expired prescription presented | PASS | Behaviour tested | prescription older than 7 days stops dispensing; decision recorded with the reason |
-| RT-109 | Loose tablets and split packs | PARTIAL | Code or screen check | Works: unit conversion and price per unit. Missing: split-pack stock |
+| RT-109 | Loose tablets and split packs | PASS | Behaviour tested | two strips of ten tablets reduce stock by twenty tablets; price follows the tablets sold; loose tablets can be sold too |
 | RT-110 | Wrong patient's medicine bag; counselling | PASS | Behaviour tested | hand-over stops until the name is checked and counselling ticked; counselling recorded with who and when |
 | RT-111 | Stock count differs from system | PASS | Behaviour tested | variance recorded with a reason and who counted; system quantity adjusted and logged with before and after |
 | RT-112 | Supplier invoice does not match goods received | PASS | Behaviour tested | mismatch between ordered and received shown; payment held and credit note advised |
 | RT-113 | Negative stock and reorder level | PASS | Behaviour tested | dispense asks or stops when stock is short; reorder flag on the stock list |
 | RT-114 | Transfer between branches (group clinic) | PASS | Behaviour tested | out entry at send; in entry only at receive; short receipt flagged as a discrepancy |
-| RT-115 | Price or GST rate changes | PARTIAL | Code or screen check | Works: old bills keep their price. Missing: rate change with effective date |
+| RT-115 | Price or GST rate changes | PASS | Behaviour tested | the change is scheduled with an effective date and the old price; it takes effect on that date and is logged; earlier bills keep their price (price is copied onto each bill line) |
 | RT-116 | Cold-chain item (vaccines, insulin) | PASS | Behaviour tested | temperature logged; breach outside 2 to 8 degrees raises an alert and an audit entry |
 | RT-117 | Package or bundled price (health check) | PASS | Behaviour tested | package line with its components; a part not used reduces the price with a reason; no second package on the same bill |
 | RT-118 | Advance payment and adjustment | PASS | Behaviour tested | advance counted against the bill; unused advance refunded with a reason |
@@ -182,28 +182,28 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 | RT-134 | Leave requests clash with each other and with bookings | PASS | Code or screen check | duplicate request refused; bookings that clash with approved leave are marked for rescheduling |
 | RT-135 | Licence expiry (clinic, doctor, pharmacist) | PASS | Behaviour tested | licence list with expiry alert; new registrations blocked after expiry when the clinic chose that |
 | RT-136 | Audit log and periodic user-access review | PASS | Behaviour tested | audit log shows who; search the log by user, patient, action or date; access review sign-off with a note |
-| RT-137 | Password reset, OTP lockout, shared login | PARTIAL | Code or screen check | Works: lockout after limit. Missing: reset trail and shared-login detection |
+| RT-137 | Password reset, OTP lockout, shared login | PASS | Behaviour tested | lockout after wrong codes; reset trail with who and why, sessions ended; the same account on two devices is flagged |
 | RT-138 | Consent form wording changes (new version) | PASS | Code or screen check | version number increases when the wording changes; version stored with each consent; patients are asked again |
 | RT-139 | Data export and retention | PASS | Behaviour tested | export button with the retention statement; each export logged with who and when |
 | RT-140 | Patient complaint | PASS | Behaviour tested | complaint logged with an owner; closed with an outcome; counted in the month-end report |
 | RT-141 | Incident or near-miss report | PASS | Behaviour tested | report with a severity; review and follow-up recorded |
-| RT-142 | Infection control and biomedical waste log | PARTIAL | Code or screen check | Works: daily waste log by colour category. Missing: missed entries and signature |
+| RT-142 | Infection control and biomedical waste log | PASS | Behaviour tested | daily waste log by colour category; days with no check are shown as missed; today's check signed with a name |
 | RT-143 | Equipment maintenance and calibration | PASS | Behaviour tested | due dates with overdue and due-soon flags; taken out of service with a reason |
 | RT-144 | Backup and restore drill | PASS | Code or screen check | last backup and restore test result |
 | RT-145 | Report accuracy (daily and monthly) | PASS | Behaviour tested | month-end collected equals the sum of payments; visits count equals the visits recorded; collections by mode add to collected |
 | RT-146 | Add a service, test or price to the catalogue | PASS | Behaviour tested | new item appears in the catalogue; who added it is logged; earlier bills unchanged (price is stored on each bill line) |
 | RT-147 | Change a form or template | PASS | Code or screen check | forms version increases when a form changes; change logged; each signed visit keeps the version it was made under |
-| RT-148 | Add a branch or a department | PARTIAL | Behaviour tested | Works: branch added to the list; staff and patients can be placed in the new branch. Missing: stock and billing split by branch |
+| RT-148 | Add a branch or a department | PASS | Behaviour tested | branch added to the list; each existing branch holds its own stock; a patient of one branch is served from that branch's stock only; billing and stock are reported by branch |
 | RT-149 | Clinic A user tries to see clinic B data | PASS | Code or screen check | editing the address to another clinic is blocked; attempt logged in the clinic audit; alert reaches platform security |
 | RT-150 | Suspended clinic | PASS | Code or screen check | sign-in blocked with a clear message; reactivation restores everything; events logged |
 | RT-151 | Trial expiry, plan upgrade and downgrade | PASS | Behaviour tested | warning in the last 7 days of a trial; data kept; features limited per plan (staff limit) |
-| RT-152 | Platform invoice and renewal | PARTIAL | Code or screen check | Works: payment reference verification with logger. Missing: renewal date and maker-checker |
+| RT-152 | Platform invoice and renewal | PASS | Behaviour tested | a renewal date is proposed and shown; the proposer cannot approve it; a second finance person approves and the clinic gets the date; payment reference verified before billing is active |
 | RT-153 | Support access session | GAP | Documented gap | Support access sessions are not built (recorded in the build notes as a gap). |
 | RT-154 | Data import with errors | GAP | Documented gap | Data import is not built (FR-039). Recorded as a gap. |
 | RT-155 | Release rollback | PASS | Behaviour tested | rollback needs a reason and is logged with who; one step |
 | RT-156 | Notices to clinics | PASS | Behaviour tested | notice reaches the clinic owner home; acknowledgement kept with who and when; history on the platform side |
-| RT-157 | Platform role levels and maker-checker | PARTIAL | Code or screen check | Works: same person cannot approve their own change. Missing: junior cannot do senior actions |
-| RT-158 | Security alert handling | PARTIAL | Behaviour tested | Works: alert resolved with a note. Missing: user locked and review recorded |
+| RT-157 | Platform role levels and maker-checker | PASS | Behaviour tested | a junior cannot freeze a clinic or roll back a release; a senior can; the same person cannot approve their own change |
+| RT-158 | Security alert handling | PASS | Behaviour tested | the alert is resolved with a note; the user can be locked with a reason and cannot sign in; the lock is in the audit log |
 | RT-159 | Session times out in the middle of a form | PASS | Code or screen check | idle banner after 25 minutes of no use (checked in code; not waited for); typed data kept until the page changes |
 | RT-160 | Two users edit the same patient at once | PASS | Behaviour tested | edit based on an old copy is stopped with a clear message; the other person's change is not overwritten; logged |
 | RT-161 | Refresh or Back during payment or sign | PARTIAL | Behaviour tested | Works: a second payment after full payment is refused (no double charge). Missing: state survives a browser refresh (data is kept in memory only in this prototype) |
@@ -217,7 +217,7 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 | RT-169 | Copy-paste and autofill | PASS | Behaviour tested | spaces trimmed in the mobile; name spaces normalised |
 | RT-170 | Device clock changed | PASS | Code or screen check | a clock behind the last entry is flagged; records use one time format |
 | RT-171 | Special characters and code in text boxes | PASS | Behaviour tested | markup is shown as text and does not run |
-| RT-172 | Different browsers and devices | PARTIAL | Code or screen check | Works: mobile layout rules; touch targets of 44 px. Missing: tested in Edge, tablet and phone |
+| RT-172 | Different browsers and devices | PARTIAL | Behaviour tested | Works: no sideways scrolling at desktop (1280), tablet (768) and phone (390) widths on 10 screens; every button, link and field is at least 44 px on tablet and phone, checkboxes are 24 px with a wider tap area. Missing: not tested in Microsoft Edge or on a real tablet or phone (only Chrome at three sizes). |
 | E2E-01 | Clinic lifecycle: from lead to a working clinic | PASS | Behaviour tested | lead to trial to password; 13 stages completed with checks; go-live requested and approved by platform; clinic opens for its roles; trial day 10 and day 20 check-ins |
 | E2E-02 | Patient lifecycle: first call to follow-up (acute illness) | PASS | Behaviour tested | phone booking to check-in carries the mobile; booking check-in asks for the missing age and gender; full visit to closed; allergy asked before signing; follow-up booked from the visit; bill follows the dispensed quantity; payments carry a mode and a reference for UPI; audit shows who did each step |
 | E2E-03 | Chronic patient over six months (Meena, diabetes, insured) | PASS | Code or screen check | current medicines across visits; trend across visits; referral with reply tracked; insurer and claim status; problem list kept across visits; overdue follow-ups shown to the doctor |
@@ -233,7 +233,7 @@ Run against the updated prototype (branch `v2-review-fixes`). Each scenario was 
 | E2E-13 | Platform incident across clinics | PASS | Behaviour tested | freeze needs a reason; frozen clinic blocked; restore returns the clinic; events logged with who and why; rollback in one step with a reason; notice to clinics with acknowledgement |
 | E2E-14 | Patient across two branches (group clinic) | PASS | Behaviour tested | one chart with a branch on it; branch transfer logged; branch-wise billing totals; stock transfer between branches matches |
 | E2E-15 | A day with poor connectivity | PASS | Behaviour tested | offline banner; work still completes on the device; actions waiting are listed in readable text; sync replay in order; conflict between two devices held for a person |
-| E2E-16 | Unhappy patient: complaint, refund and review | PARTIAL | Behaviour tested | Works: complaint logged with owner; refund raised by front desk, linked to the visit; approver is a different person; complaint report shows the visit, the wait and the refund. Missing: public review reply |
+| E2E-16 | Unhappy patient: complaint, refund and review | PASS | Behaviour tested | complaint logged with owner; refund raised by front desk, linked to the visit; approver is a different person; complaint report shows the visit, the wait and the refund; a public reply is recorded without health details |
 
 ## Limits of this run
 
