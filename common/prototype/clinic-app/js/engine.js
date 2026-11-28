@@ -93,6 +93,8 @@ function derive(c){
   {id:'queue',label:'Queue board',duty:'queue'},
   {id:'fees',label:'Fees',duty:'fee',ok:sw.reg.fee!=='none'},
   {id:'requests',label:'Requests',duty:'billing',ok:sw.bill.on},
+  {id:'stock',label:'Stock',duty:'stock',ok:sw.pharm.on},
+  {id:'returns',label:'Returns',duty:'pharmacy',ok:sw.pharm.on},
   {id:'requests',label:'Requests',duty:'fee',ok:sw.bill.on},
   {id:'triage',label:'Triage',duty:'triage',ok:sw.triage.on},
   {id:'orders',label:'Nurse orders',duty:sw.proc.on?'procedures':'specimen',ok:sw.proc.on||(labRoute&&sw.inv.collection==='station')},
