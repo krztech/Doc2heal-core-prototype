@@ -17,6 +17,19 @@ Status key: Fixed (changed and smoke-tested), Open (not yet changed).
 | DH-017 | Refunds are capped at paid minus earlier refunds. An approved refund is posted to the bill as a negative payment. The person who raised a request cannot approve it (except the owner role). Front desk and Billing still have no Refund menu. | `js/extras.js` | Partly fixed |
 | Payments | Payment amounts accept at most 2 decimal places. | `js/daily.js` | Fixed |
 
+
+## Batch 2
+
+| ID | What changed | File | Status |
+|---|---|---|---|
+| DH-004 | Registration has a Known allergies field; the consultation screen has an editable Allergies box with who and when, written to the audit log. | js/daily.js | Fixed |
+| DH-018 | An unknown role in the address shows Not allowed instead of opening the owner screens. Blocking one role from another role's screens needs real sign-in, which the prototype does not have. | js/ui.js | Partly fixed |
+| DH-023 | Dose must be above zero; duration must be 1 to 365 days. Both are required. | js/daily.js | Fixed |
+| DH-024 | A message is shown again after the page re-draws, so it is no longer erased. | js/ui.js | Fixed |
+| DH-026 | Stage 4 can only be marked done after Commit all switches. | js/setup.js | Fixed |
+| DH-028 | Revoke asks first, keeps the person as Inactive, and refuses to remove the only owner. | js/setup.js | Fixed |
+| DH-007 | Lab results reject negative or impossible values, show unit, reference range and High/Low flag, and can be amended with a recorded reason. Reference ranges are a short list for 5 tests only. | js/daily.js | Fixed |
+
 ## Not changed yet (next batches)
 
 DH-004 allergy entry field, DH-007 lab units and ranges, DH-008 per-clinic stock, DH-009 partial dispense and substitutes, DH-011 admin tiles, DH-012 duplicate list and merge, DH-013 consent register, DH-014 and DH-015 platform confirmations and logs, DH-018 role-based route guard, DH-019 onwards, and all RT-I items.

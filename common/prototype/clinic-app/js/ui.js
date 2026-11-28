@@ -4,7 +4,7 @@ const APP={clinics:[],join:{step:1,lead:{},leadId:null,clinicId:null,pw:''},tmp:
 const V={};const ACT={};
 const $$=s=>document.querySelector(s);
 const clinicById=id=>APP.clinics.find(c=>c.id===id);
-function toast(m){APP.toast=m;const e=$$('#toast');if(e){e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}}
+function toast(m){APP.toast=m;APP.toastAt=Date.now();const e=$$('#toast');if(e){e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}}
 function go(p){KEEP=false;if(location.hash==='#'+p)render();else location.hash=p}
 const R=()=>{const h=location.hash.replace(/^#/,'')||'/';return h.split('/').filter(Boolean)};
 const chip=(t,c)=>`<span class="chip ${c||''}">${esc(t)}</span>`;
@@ -39,12 +39,12 @@ function render(){const r=R();const root=$$('#app');let h='';const y=window.scro
  else if(r[0]==='patient')h=V.patient(clinicById(r[1]),r[2]||'home');
  else if(r[0]==='clinic'){const C=clinicById(r[1]);if(!C){h='<main class="pad"><p>Clinic not found.</p>'+lk('/','Back')+'</main>'}else{APP.C=C;h=shell(C,r[2]||'admin',r[3]||'home',r[4])}}
  else h=V.landing()}catch(e){h='<main class="pad"><div class="alert red"><b>Something broke on this screen.</b><br>'+esc(e.message)+'</div>'+lk('/','Back to start')+'</main>';console.error(e)}
- root.innerHTML=h+modal()+'<div id="toast" class="toast" role="status" hidden></div>';window.scrollTo(0,keep?y:0)}
+ root.innerHTML=h+modal()+'<div id="toast" class="toast" role="status" hidden></div>';if(APP.toast&&Date.now()-(APP.toastAt||0)<3500){const te=$$('#toast');if(te){te.textContent=APP.toast;te.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>te.hidden=true,3200)}}window.scrollTo(0,keep?y:0)}
 window.addEventListener('hashchange',()=>{KEEP=false;render()});
 
 function shell(C,role,view,param){const c=C.cfg,D=C.D,live=c.lifecycle==='live';
  const roles=D.roles.map(r=>r.id);const adminOnly=!live;
- if(!roles.includes(role))role='admin';
+ if(!roles.includes(role)){return`<main class="pad"><div class="alert red"><b>Not allowed.</b> '${esc(role)}' is not a role in this clinic.</div>${lk('/clinic/'+C.id+'/admin/home','Back to the clinic home')}</main>`}
  if(!live&&role!=='admin'){role='admin'}
  APP.role=role;
  const sel=roles.map(r=>`<option value="${r}" ${r===role?'selected':''}>${esc(D.roles.find(x=>x.id===r).name)}</option>`).join('');
