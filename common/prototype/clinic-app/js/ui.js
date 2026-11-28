@@ -43,6 +43,7 @@ function render(){const r=R();const root=$$('#app');let h='';const y=window.scro
 window.addEventListener('hashchange',()=>{KEEP=false;render()});
 
 function shell(C,role,view,param){const c=C.cfg,D=C.D,live=c.lifecycle==='live';
+ if(typeof PLATFORM!=='undefined'&&PLATFORM.x&&(PLATFORM.x.frozen||[]).some(f=>f===C.id||f===c.name||(c.name||'').startsWith(f))){return`<main class="pad"><div class="alert red"><b>This clinic is frozen by Doctoheal security.</b> Staff cannot sign in. The owner has been told. Contact Doctoheal support to restore access.</div>${lk('/super/security','Doctoheal staff: Security')}</main>`}
  const roles=D.roles.map(r=>r.id);const adminOnly=!live;
  if(!roles.includes(role)){return`<main class="pad"><div class="alert red"><b>Not allowed.</b> '${esc(role)}' is not a role in this clinic.</div>${lk('/clinic/'+C.id+'/admin/home','Back to the clinic home')}</main>`}
  if(!live&&role!=='admin'){role='admin'}

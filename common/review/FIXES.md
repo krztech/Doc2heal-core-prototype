@@ -30,10 +30,21 @@ Status key: Fixed (changed and smoke-tested), Open (not yet changed).
 | DH-028 | Revoke asks first, keeps the person as Inactive, and refuses to remove the only owner. | js/setup.js | Fixed |
 | DH-007 | Lab results reject negative or impossible values, show unit, reference range and High/Low flag, and can be amended with a recorded reason. Reference ranges are a short list for 5 tests only. | js/daily.js | Fixed |
 
-## Not changed yet (next batches)
+## Batch 3
 
-DH-004 allergy entry field, DH-007 lab units and ranges, DH-008 per-clinic stock, DH-009 partial dispense and substitutes, DH-011 admin tiles, DH-012 duplicate list and merge, DH-013 consent register, DH-014 and DH-015 platform confirmations and logs, DH-018 role-based route guard, DH-019 onwards, and all RT-I items.
+| ID | What changed | File | Status |
+|---|---|---|---|
+| DH-008 | Each clinic has its own stock. Dispensing deducts from the earliest-expiry unexpired batch; if stock is short, dispensing is blocked with the item and the shortfall. Receiving a purchase order adds stock. | js/daily.js, js/extras.js | Fixed |
+| DH-011 | Admin home tiles Completed and Checked in open lists with the same count. | js/daily.js, js/setup.js | Fixed |
+| DH-012 | Duplicates screen finds real pairs (same name or same mobile). Merge moves the visits, combines allergies, removes the duplicate record and is audited. Not the same person is remembered. | js/extras.js | Fixed |
+| DH-013 | Withdrawing consent marks the patient and blocks open visits. Declining asks for a reason. Each request shows who handled it, when and why. A separate consent register screen is not built. | js/extras.js | Partly fixed |
+| DH-014 | Freeze asks for a reason, is enforced (the clinic shows a frozen notice), and freeze and restore are logged with who, when and why. | js/extras3.js, js/ui.js | Fixed |
+| DH-015 | Pause, Disable and Roll back ask for a reason and are logged. | js/extras3.js | Fixed |
+
+## Still open
+
+DH-009 partial dispense and substitutes (only a stock block was added), DH-019 clinical text hidden from front desk, DH-020 booking dates and reschedule, DH-021 crash cart status per item, DH-022 diagnosis search, DH-025 form focus loss, DH-027 phone menu, DH-029 onwards (Medium and Low), and all RT-I items (RT-I01 to RT-I53), including the setup-stage items such as multi-branch (RT-I45).
 
 ## Checks run
 
-Opened the edited copy in Chrome: no script errors; allergy conflict asks for a reason and records it; `isCash` accepts "cash" and "Cash"; readiness no longer lists stage 1. Not run: the full RT and E2E scenario set.
+The edited prototype was served locally and driven in Chrome after each batch: no script errors. Checked: allergy stop with reason, dose and duration rules, registration and vitals rules, stage 1 readiness, role Not allowed, toast kept after redraw, revoke of the only owner refused, stock deduction and shortage block, frozen clinic notice and log, tile counts against lists, duplicate merge, consent withdrawal. Not run: the full RT and E2E scenario set.
