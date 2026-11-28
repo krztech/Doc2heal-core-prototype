@@ -22,7 +22,7 @@ function setBound(el){const sc=el.dataset.s,path=el.dataset.b;let obj;
  if(sc==='cfg')obj=APP.C.cfg;else if(sc==='join')obj=APP.join.lead;else obj=APP.tmp;
  let v;if(el.type==='checkbox'&&el.dataset.m){const arr=gp(obj,path)||[];v=el.checked?arr.concat([el.dataset.v]):arr.filter(x=>x!==el.dataset.v);v=[...new Set(v)]}
  else if(el.type==='checkbox')v=el.checked;else if(el.dataset.n)v=el.value===''?'':Number(el.value);else v=el.value;
- sp(obj,path,v);if(sc==='cfg'){onCfg(path,v)}KEEP=true;render()}
+ sp(obj,path,v);const plain=el.tagName==='INPUT'&&['text','number','password','email','tel','date','time'].includes(el.type)&&!path.startsWith('sw.')&&path!=='template';if(sc==='cfg'&&!plain){onCfg(path,v)}if(plain)return;KEEP=true;render()}
 function onCfg(path,v){const C=APP.C;const c=C.cfg;
  if(path.startsWith('sw.')){C.refresh();if(c.lifecycle==='setup'){markReview(c,[5,6,7,8,9,10,11]);if(c.stages[4]==='done')c.stages[4]='review'}}
  if(path==='profile.shiftsOn'||path==='template'||path.startsWith('matrix'))C.refresh();else C.refresh()}
