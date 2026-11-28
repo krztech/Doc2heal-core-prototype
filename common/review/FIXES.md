@@ -71,16 +71,53 @@ Status: **Fixed** = changed and exercised in a real browser. **Partly** = the ma
 | RT-I47 | Stage 11 has editable safety rules that the app enforces (allergy stop, dose stop, weight rule, critical lab list text) and needs all four sign-off items plus the physician. |
 | RT-I49 | Stage 12 needs the typed signer name, not only the tick boxes. |
 
+
+## Added in the last batches
+
+| ID | What changed |
+|---|---|
+| DH-031 | Consent given at registration is shown as given; the button says Confirm and continue. |
+| DH-035, 036 | Respiratory rate, height, BMI and an Escalate-now tick at triage; observation checks diastolic against systolic and uses the clinic's own limits. |
+| DH-060 | Up and Down buttons reorder setup stages without a mouse. |
+| RT-I09 | A payment taken in the wrong mode can be reversed with a reason; the original entry is kept. |
+| RT-I11 | A released result shows its time; a critical result needs a recorded call with read-back. |
+| RT-I12 | Only the doctor role can sign a prescription. |
+| RT-I14, I15, I42 | Duplicate check ignores vowels and spacing and compares age and an alternate phone, with a clear register-anyway tick; a patient with no phone gives a contact person. |
+| RT-I19, I20 | Booking screens have working Reschedule and Cancel; the lab slip buttons appear only for doctor, nurse and front desk and work. |
+| RT-I22 | New Insurance and claims screen: insurer, policy, claim amount, status history, and a paid claim posts a payment. |
+| RT-I23 | The patient file lists current medicines from signed prescriptions and keeps referrals with a reply status. |
+| RT-I24 | New Complaints screen with owner and outcome, counted in the month-end report. |
+| RT-I25 | New Month-end report: billed, collected, GST in bills, stock value, collections by mode, fees by doctor. |
+| RT-I26 | New Stock transfers screen; a transfer leaves on send and enters only on receive. |
+| RT-I34 | A specimen gets a label code, collector and time at collection. |
+| RT-I35 | Invoices have a number and the clinic GSTIN. |
+| RT-I36 | The doctor can acknowledge a triage alert; who and when are shown. |
+| RT-I43 | Pharmacist menu has Stock (batch, expiry, reorder flag, recall by batch) and Returns. |
+| RT-I48 | Setup stage 10 has invoice and prescription footers with variables and a live preview. |
+| RT-I50 | A doctor added in stage 2 becomes a staff record, and a council number is required. |
+| RT-I52 | Catalogue items carry a unit, pack or sample type and a validity in days. |
+
+## Open (what is left)
+
+- DH-018 real sign-in: one role can still open another role's address (needs a login service).
+- DH-054, 055: touch targets and long-text wrapping were improved in the CSS, not measured screen by screen.
+- DH-068 Tamil coverage: left out on purpose (the Tamil dictionary was excluded from this review).
+- RT-I04: paediatric dose limits exist for 11 medicines only; no full weight and age formulary.
+- RT-I08, I10: the handover alert is on the owner home; approval is by role, not by named user.
+- RT-I37: touch targets as above.
+- RT-I49, I51: stage 12 keeps a typed name, not a downloadable signed agreement; stage 5 file upload is still simulated and PAN and fire NOC are not asked.
+- Stock, legal papers and reports are not split per branch for multi-branch clinics.
+
+## Setup path checked end to end
+
+A new clinic was taken through the start form, trial, password, all 13 setup stages with valid data (no shortcut flags), go-live request, platform approval, and then opened as a live clinic (14 role screens, none broken).
+
 ## Partly fixed
 
 - **DH-018 role guard.** An unknown role is blocked. One role can still open another role's address, because the prototype has no real sign-in; that needs a login service.
 - **DH-054, 055 touch targets and long text.** Larger touch targets and text wrapping were added in the CSS; not measured screen by screen.
 - **RT-I09, I10, I12 payment reversal and approver identity.** Self-approval is blocked by role; per-user identity and a payment reversal screen are not built.
 - **RT-I48, I50, I51, I52 stages 10, 9, 5, 8.** Validation is stricter, but there is no form template builder, no single staff list, no real file upload and no extra catalogue fields.
-
-## Open
-
-DH-031 consent asked twice; DH-035, 036 respiratory rate, BMI and one set of thresholds; DH-060 move buttons; DH-068 Tamil coverage; RT-I04 (weight-based paediatric rules beyond the dose limits), RT-I08, I11, I14 to I15 (spelling-tolerant duplicate match), RT-I19, I20, I22 to I26 (insurance, referrals, complaints, month-end reports, stock transfers), RT-I34, I35, I36, I37, I42, I43, and the RT-I item groups not listed above.
 
 ## Checks run
 
