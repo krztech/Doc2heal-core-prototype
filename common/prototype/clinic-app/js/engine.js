@@ -95,6 +95,7 @@ function derive(c){
   {id:'requests',label:'Requests',duty:'billing',ok:sw.bill.on},
   {id:'stock',label:'Stock',duty:'stock',ok:sw.pharm.on},
   {id:'returns',label:'Returns',duty:'pharmacy',ok:sw.pharm.on},
+  {id:'counter',label:'Counter sale',duty:'pharmacy',ok:sw.pharm.on},
   {id:'requests',label:'Requests',duty:'fee',ok:sw.bill.on},
   {id:'triage',label:'Triage',duty:'triage',ok:sw.triage.on},
   {id:'orders',label:'Nurse orders',duty:sw.proc.on?'procedures':'specimen',ok:sw.proc.on||(labRoute&&sw.inv.collection==='station')},
@@ -181,8 +182,8 @@ function blockers(C,v){const D=C.D,c=C.cfg,out=[];const cur=v.stage;
 function nextKey(D,v){const i=idx(D,v.stage);let j=i+1;while(j<D.pipeline.length){const k=D.pipeline[j].k;if(v.emergency&&['verify','fee','triage'].includes(k)){j++;continue}if(k==='orders'&&!((v.procs&&v.procs.length)||(v.tests&&v.tests.length&&D.labRoute))){j++;continue}if(k==='results'&&!(v.tests&&v.tests.some(t=>t.inhouse))){j++;continue}if(k==='pharmacy'&&!(v.rx&&v.rx.length)){j++;continue}return k}return null}
 function advance(C,v,note){const b=blockers(C,v);if(b.length)return{ok:false,why:b};const k=nextKey(C.D,v);if(!k)return{ok:false,why:['Visit is closed.']};const from=v.stage;v.stage=k;v.log.unshift({t:nowT(),w:stageLabel(C.D,from)+' > '+stageLabel(C.D,k)+(note?' ('+note+')':'')});audit(C.cfg,'Visit '+v.tok+': '+stageLabel(C.D,from)+' to '+stageLabel(C.D,k),C.pat(v.pid).name);if(k==='closed')v.closed=true;return{ok:true}}
 const stageLabel=(D,k)=>(D.pipeline.find(p=>p.k===k)||{label:k}).label;
-const net=v=>Math.max(0,(v.lines||[]).reduce((a,l)=>a+l.amt*(l.qty||1),0)-(v.disc||0));
-const paid=v=>(v.pay||[]).reduce((a,p)=>a+p.amt,0);
+const net=v=>v.void?0:Math.max(0,(v.lines||[]).reduce((a,l)=>a+l.amt*(l.qty||1),0)-(v.disc||0));
+const paid=v=>(v.pay||[]).reduce((a,p)=>a+((p.st==='Pending'||p.st==='Failed')?0:p.amt),0);
 function fanOut(C,v){const c=C.cfg,D=C.D;
  v.lines=v.lines||[];const cs=C.cat('consult')[0];if(cs&&!v.lines.some(l=>l.src==='consult'))v.lines.push({src:'consult',d:cs.name,amt:cs.price,qty:1});
  (v.procs||[]).forEach(p=>{if(!v.lines.some(l=>l.d===p.name))v.lines.push({src:'proc',d:p.name,amt:p.price,qty:1})});
