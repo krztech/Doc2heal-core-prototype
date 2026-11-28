@@ -46,7 +46,7 @@ function baseCfg(){return{
  forms:{letter:'',rx:'Standard (generic + brand + dose + duration)',consents:{},ops:[]},
  signoff:{items:{thr:false,so:false,tpl:false,dose:false},by:'',at:''},
  compliance:{owner:false,privacy:false,terms:false,name:''},
- stages:{1:'done'},order:[1,2,3,4,5,6,7,8,9,10,11,12,13],audit:[],goLive:{checks:{fin:false,ops:false,tech:false,sec:false},note:''}}}
+ safety:{allergy:true,dose:true,weight:true,critical:'Potassium above 6'},stages:{1:'done'},order:[1,2,3,4,5,6,7,8,9,10,11,12,13],audit:[],goLive:{checks:{fin:false,ops:false,tech:false,sec:false},note:''}}}
 
 /* ---------- derivation: the whole application from one config ---------- */
 function derive(c){
@@ -150,7 +150,8 @@ function readiness(c,D){D=D||derive(c);const items=[];
  items.push({ok:badCat.length===0,n:8,t:'Catalogue: every item has a real name and a price of 0 or more'+(badCat.length?' ('+badCat.length+' to fix)':'')});
  items.push({ok:c.staff.filter(s=>['doctor','nurse','pharm'].includes(s.role)).every(s=>String(s.council||'').trim().length>2),n:9,t:'Doctors, nurses and pharmacists have a council registration number'});
  items.push({ok:!!(c.profile.phone&&/^\d{6}$/.test(String(c.profile.pincode||''))&&c.profile.city),n:2,t:'Clinic profile has a phone, a city and a 6-digit pincode'});
- items.push({ok:!!String(c.compliance.owner||'').trim()&&String(c.compliance.owner).trim().length>2,n:12,t:'Compliance signer name is recorded'});
+ if(c.template==='multi'){items.push({ok:(c.branches||[]).length>=2,n:3,t:'Branches: at least two are listed'});items.push({ok:c.staff.every(s=>s.branch||s.role==='admin'),n:9,t:'Every staff member is assigned to a branch'})}
+ items.push({ok:String(c.compliance.name||'').trim().length>2,n:12,t:'Compliance signer name is recorded'});
  return items}
 function audit(c,what,detail,x){c.audit.unshift(Object.assign({t:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),what,detail:detail||'',who:(typeof APP!=='undefined'&&APP.role)||'system'},x||{}))}
 function impact(before,after){const b=derive(before),a=derive(after),d=[];const diff=(l,x,y)=>{const add=y.filter(i=>!x.includes(i)),rem=x.filter(i=>!y.includes(i));if(add.length)d.push({l,add});if(rem.length)d.push({l,rem})};
