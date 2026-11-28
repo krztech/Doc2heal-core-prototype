@@ -134,7 +134,7 @@ function derive(c){
 /* ---------- stages: dependencies, status, readiness ---------- */
 function stageSkipped(c,s){return s.skip&&s.skip(c)}
 const ALLERGY_CLASS={penicillin:['amoxicillin','amoxycillin','ampicillin','penicillin','cloxacillin','piperacillin','co-amoxiclav','amoxiclav','augmentin'],sulfa:['sulfamethoxazole','cotrimoxazole','co-trimoxazole','sulfasalazine'],sulpha:['sulfamethoxazole','cotrimoxazole','co-trimoxazole','sulfasalazine'],aspirin:['aspirin','acetylsalicylic'],nsaid:['ibuprofen','diclofenac','naproxen','aspirin','ketorolac'],cephalosporin:['cefixime','ceftriaxone','cefuroxime','cephalexin','cefpodoxime'],macrolide:['azithromycin','clarithromycin','erythromycin']};
-function allergyConflict(allergy,drug,generic){if(!allergy||/^(none|unknown|nil)$/i.test(allergy.trim()))return null;const hay=((drug||'')+' '+(generic||'')).toLowerCase();for(const a of allergy.toLowerCase().split(/[,;/]+/).map(x=>x.trim()).filter(Boolean)){if(hay.includes(a))return a;for(const k in ALLERGY_CLASS){if(a.includes(k)&&ALLERGY_CLASS[k].some(d=>hay.includes(d)))return a}}return null}
+function allergyConflict(allergy,drug,generic){if(!allergy||/^(none|unknown|nil|not recorded)$/i.test(allergy.trim()))return null;const hay=((drug||'')+' '+(generic||'')).toLowerCase();for(const a of allergy.toLowerCase().split(/[,;/]+/).map(x=>x.trim()).filter(Boolean)){if(hay.includes(a))return a;for(const k in ALLERGY_CLASS){if(a.includes(k)&&ALLERGY_CLASS[k].some(d=>hay.includes(d)))return a}}return null}
 const isCash=p=>String((p||{}).mode||'').toLowerCase()==='cash';
 function stageDone(c,n){const s=STAGES.find(x=>x.n===n);return stageSkipped(c,s)||c.stages[n]==='done'}
 function stageBlockers(c,n){const s=STAGES.find(x=>x.n===n);return s.needs.filter(m=>!stageDone(c,m)).map(m=>STAGES.find(x=>x.n===m).name)}
@@ -152,7 +152,7 @@ function readiness(c,D){D=D||derive(c);const items=[];
  items.push({ok:!!(c.profile.phone&&/^\d{6}$/.test(String(c.profile.pincode||''))&&c.profile.city),n:2,t:'Clinic profile has a phone, a city and a 6-digit pincode'});
  items.push({ok:!!String(c.compliance.owner||'').trim()&&String(c.compliance.owner).trim().length>2,n:12,t:'Compliance signer name is recorded'});
  return items}
-function audit(c,what,detail){c.audit.unshift({t:new Date().toLocaleString([],{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),what,detail:detail||''})}
+function audit(c,what,detail,x){c.audit.unshift(Object.assign({t:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),what,detail:detail||'',who:(typeof APP!=='undefined'&&APP.role)||'system'},x||{}))}
 function impact(before,after){const b=derive(before),a=derive(after),d=[];const diff=(l,x,y)=>{const add=y.filter(i=>!x.includes(i)),rem=x.filter(i=>!y.includes(i));if(add.length)d.push({l,add});if(rem.length)d.push({l,rem})};
  diff('Visit steps',b.pipeline.map(p=>p.label),a.pipeline.map(p=>p.label));diff('Roles',b.roles.map(r=>r.name),a.roles.map(r=>r.name));diff('Catalogue sections',b.catalogue.map(x=>x.n),a.catalogue.map(x=>x.n));diff('Licences asked',b.licences.map(x=>x.n),a.licences.map(x=>x.n));diff('Documents',b.docs.map(x=>x.n),a.docs.map(x=>x.n));diff('Queues',b.queues.map(x=>x.n),a.queues.map(x=>x.n));
  Object.keys(a.nav).forEach(r=>{const x=(b.nav[r]||[]).map(i=>i.label),y=a.nav[r].map(i=>i.label);const add=y.filter(i=>!x.includes(i)),rem=x.filter(i=>!y.includes(i));if(add.length||rem.length)d.push({l:'Sidebar: '+ROLE_DEFS[r],add,rem})});return d}
@@ -182,5 +182,5 @@ function fanOut(C,v){const c=C.cfg,D=C.D;
  v.lines=v.lines||[];const cs=C.cat('consult')[0];if(cs&&!v.lines.some(l=>l.src==='consult'))v.lines.push({src:'consult',d:cs.name,amt:cs.price,qty:1});
  (v.procs||[]).forEach(p=>{if(!v.lines.some(l=>l.d===p.name))v.lines.push({src:'proc',d:p.name,amt:p.price,qty:1})});
  (v.tests||[]).forEach(t=>{if(!v.lines.some(l=>l.d===t.name))v.lines.push({src:'test',d:t.name,amt:t.price,qty:1})});
- (v.rx||[]).forEach(r=>{if(r.price&&!v.lines.some(l=>l.d===r.drug))v.lines.push({src:'med',d:r.drug,amt:r.price,qty:1})});
+ (v.rx||[]).forEach(r=>{if(r.price&&!r.unavailable&&!v.lines.some(l=>l.d===r.drug))v.lines.push({src:'med',d:r.drug,amt:r.price,qty:(typeof rxQty==='function'?rxQty(r):1)})});
  v.fanned=true;audit(c,'Visit '+v.tok+': orders sent to nurse, lab, pharmacy and billing','Signed by doctor')}
