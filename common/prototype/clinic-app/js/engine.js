@@ -91,7 +91,7 @@ function derive(c){
   {id:'bookings',label:'Bookings',duty:'booking',ok:sw.arrival.mode!=='walkin'},
   {id:'online',label:'Online bookings',duty:'booking',ok:sw.arrival.mode!=='walkin'&&(sw.arrival.channels.includes('website')||sw.arrival.channels.includes('whatsapp'))},
   {id:'queue',label:'Queue board',duty:'queue'},
-  {id:'fees',label:'Fees',duty:'fee'},
+  {id:'fees',label:'Fees',duty:'fee',ok:sw.reg.fee!=='none'},
   {id:'triage',label:'Triage',duty:'triage',ok:sw.triage.on},
   {id:'orders',label:'Nurse orders',duty:sw.proc.on?'procedures':'specimen',ok:sw.proc.on||(labRoute&&sw.inv.collection==='station')},
   {id:'consult',label:'Consultations',duty:'consult'},
@@ -103,8 +103,8 @@ function derive(c){
   {id:'phone',label:'Phone bookings',duty:'registration'},
   {id:'files',label:'Patient files',duty:'registration'},
   {id:'files',label:'Patient files',duty:'consult'},
-  {id:'observe',label:'Observation',duty:'triage',ok:sw.triage.on},
-  {id:'crash',label:'Emergency cart',duty:'triage',ok:sw.triage.on},
+  {id:'observe',label:'Observation',duty:'triage'},
+  {id:'crash',label:'Emergency cart',duty:'triage'},
   {id:'handover',label:'Handover',duty:null,ok:!!c.profile.shiftsOn}];
  const nav={};
  roles.forEach(r=>{const hs=hold(r.id).concat(r.duties);nav[r.id]=S.filter(s=>s.id==='home'||((s.ok===undefined||s.ok)&&s.duty&&hs.includes(s.duty)&&(s.id!=='queue'||true))||(s.id==='handover'&&c.profile.shiftsOn&&r.id!=='admin'));

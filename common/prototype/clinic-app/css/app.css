@@ -77,3 +77,4 @@ main,.card,td,th,.row,.alert{overflow-wrap:anywhere}
 .done-mark::before{content:"\2713 ";font-weight:700}
 .print-only{display:none}
 @media print{.print-only{display:block!important;font-size:1.3em;font-weight:700;margin-bottom:8px}.stages,.log,.paybox{display:none!important}}
+.steps span.done::before,.stages .done::before{content:"\2713 "}
