@@ -1,0 +1,20 @@
+<title>DoctoHeal Clinic App</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<div id="app"></div>
+<script src="js/engine.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ds.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/daily.js"></script>
+<script src="js/patient.js"></script>
+<script src="js/fhir.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/extras2.js"></script>
+<script src="js/extras3.js"></script>
+<script>
+APP.clinics=['group','solo','poly','minimal'].map(k=>{const C=makeClinic(k);C.sample=true;return C});
+render();
+</script>

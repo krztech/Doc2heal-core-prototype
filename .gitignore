@@ -1,0 +1,15 @@
+target/
+node_modules/
+.next/
+*.env
+.idea/
+
+common/review/_text/
+common/review/_tools/
+.env
+.env.*
+!.env.example
+node_modules/
+common/review/00*.md
+common/review/_*.md
+common/review/_*.txt
