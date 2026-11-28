@@ -1,50 +1,87 @@
 # Fix log: review findings applied to the prototype
 
-Branch: `v2-review-fixes`. Source of findings: `ISSUES.md` (DH-xxx) and `ISSUES_RT.md` (RT-Ixx).
-Status key: Fixed (changed and smoke-tested), Open (not yet changed).
+Branch: `v2-review-fixes`. Findings come from `ISSUES.md` (DH-001 to DH-068) and `ISSUES_RT.md` (RT-I01 to RT-I53).
+Status: **Fixed** = changed and exercised in a real browser. **Partly** = the main risk is closed, a named piece is left. **Open** = not changed.
 
-## Batch 1
+## Fixed
 
-| ID | What changed | File | Status |
-|---|---|---|---|
-| DH-002 | Stage 1 (Setup home) is no longer a stage to complete: new clinics start with it done and the readiness list skips it. Go-live can now be requested. | `js/engine.js` | Fixed |
-| DH-001 | Allergy check matches by drug class (penicillin, sulfa, NSAID, cephalosporin, macrolide) as well as by name. A conflict asks for a written reason (min 5 characters); the override and the stop are both written to the audit log and the visit log. | `js/engine.js`, `js/daily.js` | Fixed |
-| DH-003 | Vitals are range-checked before saving (pulse 20-250, temperature 85-110 F, SpO2 30-100, BP like 120/80 with systolic above diastolic). Bad values are not saved and the patient does not move on. | `js/daily.js` | Fixed |
-| DH-005 | Mobile must start 6-9. Age must be a whole number 0-120. Date of birth cannot be more than 120 years ago. | `js/daily.js` | Fixed |
-| DH-006 | Registration fee must be above 0 and at most Rs 50,000. | `js/daily.js` | Fixed |
-| DH-010 | One cash test (`isCash`, case-insensitive) used by Billing, End of day and Admin home. Admin home "Collections by mode" now sums real payments. The invented waiting-time chart was removed. | `js/engine.js`, `js/daily.js`, `js/setup.js` | Fixed |
-| DH-016 | An over-limit discount now creates an item in the approvals queue (who, amount, reason) and is applied to the bill when approved. A discount larger than the bill is refused. | `js/daily.js`, `js/extras.js` | Fixed |
-| DH-017 | Refunds are capped at paid minus earlier refunds. An approved refund is posted to the bill as a negative payment. The person who raised a request cannot approve it (except the owner role). Front desk and Billing still have no Refund menu. | `js/extras.js` | Partly fixed |
-| Payments | Payment amounts accept at most 2 decimal places. | `js/daily.js` | Fixed |
+| ID | What changed |
+|---|---|
+| DH-001, RT-I28 | Allergy check matches by drug class (penicillin, sulfa, NSAID and others); a written override reason is needed. A dose check against weight (child) or adult limits stops the prescription unless a reason is written. Both can be switched off in Setup stage 11. |
+| DH-002 | Setup home (stage 1) is no longer a task, so a finished setup can request go-live. |
+| DH-003 | Vitals are range-checked before saving. |
+| DH-004, RT-I17 | Registration has an allergy field; the consultation screen lets staff change it (who and when kept). A new patient shows "Not recorded" and cannot be signed until it is recorded. |
+| DH-005, 029, 033 | Mobile 6 to 9, age 0 to 120, date of birth limits, name pattern, gender must be chosen, age computed from the full date, date of birth stored. |
+| DH-006 | Registration fee must be above 0 and at most Rs 50,000. |
+| DH-007, RT-I33 | Lab results reject impossible values, show unit and reference range with a High or Low flag, and can be amended with a reason. Reference ranges exist for 5 tests only. |
+| DH-008, RT-I06 | Stock is per clinic. Dispensing deducts the earliest-expiry unexpired batch; receiving a purchase order adds stock. |
+| DH-009 | A shortage can be dispensed in part (in-stock quantity goes out, the rest is marked not available, the doctor is told, the bill follows). There is no substitute picker. |
+| DH-010, RT-I30, RT-I38 | One case-insensitive cash test everywhere; owner "Collections by mode" uses real payments; the invented waiting-time chart was removed. |
+| DH-011 | Admin home tiles Completed and Checked in open lists with the same count. |
+| DH-012 | Duplicates screen finds real pairs; merge moves visits, combines allergies and is audited. |
+| DH-013 | Withdrawing consent updates the patient and open visits; declining needs a reason; who, when and why are shown. |
+| DH-014, 015 | Freeze, restore, flag pause and disable, and rollback ask for a reason and are logged; a frozen clinic shows a notice. |
+| DH-016, 017 | Over-limit discounts go to the approvals queue; refunds are capped, posted to the bill, and cannot be self-approved; Front desk and Billing have a Requests screen to raise refunds. |
+| DH-018 | An unknown role shows Not allowed. See Partly. |
+| DH-019 | Front desk and billing no longer see clinical text on queue cards or diagnoses on the patient file. |
+| DH-020 | Phone bookings have a date (not in the past), block the same mobile twice on a day, ask which slot to move to, and confirm a cancel. |
+| DH-021 | Emergency cart: status per item (OK, missing, expired, low) with a note; exceptions can be signed and are reported. |
+| DH-022 | Diagnosis is a search box with 32 common ICD-10 codes and a free-text route that needs a reason. |
+| DH-023, 038 | Dose above zero and duration 1 to 365 days required; formulary grown from 5 to 14 medicines; route and more frequencies; repeating a medicine asks for a reason. |
+| DH-024 | Messages survive the page re-draw. |
+| DH-025 | Typing in plain text fields no longer re-draws the form, so focus and typed text stay. |
+| DH-026 | Stage 4 needs Commit all switches. |
+| DH-027 | Phone bottom bar has a More menu that reaches every item. |
+| DH-028 | Revoke asks first, keeps the person as Inactive, and refuses to remove the only owner. |
+| DH-030 | Same name plus date of birth is also flagged as a duplicate. |
+| DH-032 | Guardian name and phone are required for a patient under 18. |
+| DH-034, RT-I16 | The reason for visit becomes the Subjective note; the doctor sees every recorded vital. |
+| DH-037, RT-I07 | Handover needs all four parts, records who sent and who acknowledged, and blocks self-acknowledgement. |
+| DH-039, RT-I01, RT-I02 | PIN hint removed, three tries then locked, and an Add addendum action after signing. |
+| DH-040, RT-I18 | Checkout needs a zero balance or credit; the follow-up date is validated, stored, and becomes a booking. |
+| DH-041, RT-I13 | A booking check-in links to an existing patient by mobile; otherwise it opens a flagged incomplete record. |
+| DH-042 | The start form validates each field; a hospital goes to a waitlist with no trial clinic. |
+| DH-043, 044, 046, RT-I46, RT-I53 | Setup stage rules: phone (mobile or landline), emergency numbers 102, 108, 112, pincode, city, name length, GSTIN pattern, "today or later", catalogue prices, doctor with a council number, and signer name. Stage 13 now checks what is inside the stages, not only the Done flags. |
+| DH-045 | The next stage after a Done stage is the next real stage. |
+| DH-047 | A role with no duties says so and links to Roles and access. |
+| DH-048 | Fees, Observation and Emergency cart menu items follow their own switches. |
+| DH-049 | Verifying a payment needs the bank reference and a confirmation; the verifier is logged. |
+| DH-050 | Duplicate leave requests are refused. |
+| DH-051 | Standards status text says Partial where only a shortlist exists. |
+| DH-052, 053, 056, 065 | UTF-8 declared (no more broken characters), doctype and viewport added, a title per screen, a favicon, a skip link. |
+| DH-057 | Offline banner, readable queue text, Esc closes the dialog. |
+| DH-058 | The clinic name prints on every page. |
+| DH-059, RT-I05 | Emergency start asks for a reason and creates a review item. |
+| DH-061, 062 | Patient search ignores spaces and +91 and finds reversed names; payment modes have proper names. |
+| DH-063 | Dates in the audit log use the Indian format; the PIN hint is gone. |
+| DH-064 | Completed steps carry a tick; the logo text uses the darker teal. |
+| DH-066 | Page-not-found blocks with a back link. |
+| DH-067 | Expense amounts have an upper limit. |
+| RT-I03 | Closing the day lists unsettled bills and needs a note to close with them open. |
+| RT-I21 | Registration and booking check-in are refused while the desk is closed. |
+| RT-I27 | The consent wording version is stored with each consent. |
+| RT-I29 | Medicine bill quantity is dose x frequency x days. |
+| RT-I31 | Weight is required under 12 and shown in the patient banner. |
+| RT-I32 | A minor's consent keeps the guardian name and relationship. |
+| RT-I39 | Audit entries carry who did it, and optional before and after; the table shows them. |
+| RT-I40 | A pre-registration is stored whole, listed for the front desk, and can be verified or rejected with a reason. |
+| RT-I41 | Pre-registration errors keep the typed values. |
+| RT-I44 | Billing and Front desk have a Requests screen. |
+| RT-I45 | Multi-branch has a branch list in Setup stage 3, a branch on staff, patients and visits, and branch checks in readiness. Stock, legal papers and reports are not yet split per branch. |
+| RT-I47 | Stage 11 has editable safety rules that the app enforces (allergy stop, dose stop, weight rule, critical lab list text) and needs all four sign-off items plus the physician. |
+| RT-I49 | Stage 12 needs the typed signer name, not only the tick boxes. |
 
+## Partly fixed
 
-## Batch 2
+- **DH-018 role guard.** An unknown role is blocked. One role can still open another role's address, because the prototype has no real sign-in; that needs a login service.
+- **DH-054, 055 touch targets and long text.** Larger touch targets and text wrapping were added in the CSS; not measured screen by screen.
+- **RT-I09, I10, I12 payment reversal and approver identity.** Self-approval is blocked by role; per-user identity and a payment reversal screen are not built.
+- **RT-I48, I50, I51, I52 stages 10, 9, 5, 8.** Validation is stricter, but there is no form template builder, no single staff list, no real file upload and no extra catalogue fields.
 
-| ID | What changed | File | Status |
-|---|---|---|---|
-| DH-004 | Registration has a Known allergies field; the consultation screen has an editable Allergies box with who and when, written to the audit log. | js/daily.js | Fixed |
-| DH-018 | An unknown role in the address shows Not allowed instead of opening the owner screens. Blocking one role from another role's screens needs real sign-in, which the prototype does not have. | js/ui.js | Partly fixed |
-| DH-023 | Dose must be above zero; duration must be 1 to 365 days. Both are required. | js/daily.js | Fixed |
-| DH-024 | A message is shown again after the page re-draws, so it is no longer erased. | js/ui.js | Fixed |
-| DH-026 | Stage 4 can only be marked done after Commit all switches. | js/setup.js | Fixed |
-| DH-028 | Revoke asks first, keeps the person as Inactive, and refuses to remove the only owner. | js/setup.js | Fixed |
-| DH-007 | Lab results reject negative or impossible values, show unit, reference range and High/Low flag, and can be amended with a recorded reason. Reference ranges are a short list for 5 tests only. | js/daily.js | Fixed |
+## Open
 
-## Batch 3
-
-| ID | What changed | File | Status |
-|---|---|---|---|
-| DH-008 | Each clinic has its own stock. Dispensing deducts from the earliest-expiry unexpired batch; if stock is short, dispensing is blocked with the item and the shortfall. Receiving a purchase order adds stock. | js/daily.js, js/extras.js | Fixed |
-| DH-011 | Admin home tiles Completed and Checked in open lists with the same count. | js/daily.js, js/setup.js | Fixed |
-| DH-012 | Duplicates screen finds real pairs (same name or same mobile). Merge moves the visits, combines allergies, removes the duplicate record and is audited. Not the same person is remembered. | js/extras.js | Fixed |
-| DH-013 | Withdrawing consent marks the patient and blocks open visits. Declining asks for a reason. Each request shows who handled it, when and why. A separate consent register screen is not built. | js/extras.js | Partly fixed |
-| DH-014 | Freeze asks for a reason, is enforced (the clinic shows a frozen notice), and freeze and restore are logged with who, when and why. | js/extras3.js, js/ui.js | Fixed |
-| DH-015 | Pause, Disable and Roll back ask for a reason and are logged. | js/extras3.js | Fixed |
-
-## Still open
-
-DH-009 partial dispense and substitutes (only a stock block was added), DH-019 clinical text hidden from front desk, DH-020 booking dates and reschedule, DH-021 crash cart status per item, DH-022 diagnosis search, DH-025 form focus loss, DH-027 phone menu, DH-029 onwards (Medium and Low), and all RT-I items (RT-I01 to RT-I53), including the setup-stage items such as multi-branch (RT-I45).
+DH-031 consent asked twice; DH-035, 036 respiratory rate, BMI and one set of thresholds; DH-060 move buttons; DH-068 Tamil coverage; RT-I04 (weight-based paediatric rules beyond the dose limits), RT-I08, I11, I14 to I15 (spelling-tolerant duplicate match), RT-I19, I20, I22 to I26 (insurance, referrals, complaints, month-end reports, stock transfers), RT-I34, I35, I36, I37, I42, I43, and the RT-I item groups not listed above.
 
 ## Checks run
 
-The edited prototype was served locally and driven in Chrome after each batch: no script errors. Checked: allergy stop with reason, dose and duration rules, registration and vitals rules, stage 1 readiness, role Not allowed, toast kept after redraw, revoke of the only owner refused, stock deduction and shortage block, frozen clinic notice and log, tile counts against lists, duplicate merge, consent withdrawal. Not run: the full RT and E2E scenario set.
+The edited prototype was served locally and driven in Chrome after every batch with no script errors. Checks included: a full patient journey (register to checkout, with a follow-up booked), a visit to 97 role screens and 64 admin screens across four sample clinics with none broken, allergy and dose stops with written reasons, stage validators, branch registration, stock deduction and shortage, freeze and restore, consent withdrawal, duplicate merge, and the phone menu. Not run: the full RT-01 to RT-172 and E2E-01 to E2E-16 scenario set, and Tamil printing.
