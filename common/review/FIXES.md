@@ -122,3 +122,16 @@ A new clinic was taken through the start form, trial, password, all 13 setup sta
 ## Checks run
 
 The edited prototype was served locally and driven in Chrome after every batch with no script errors. Checks included: a full patient journey (register to checkout, with a follow-up booked), a visit to 97 role screens and 64 admin screens across four sample clinics with none broken, allergy and dose stops with written reasons, stage validators, branch registration, stock deduction and shortage, freeze and restore, consent withdrawal, duplicate merge, and the phone menu. Not run: the full RT-01 to RT-172 and E2E-01 to E2E-16 scenario set, and Tamil printing.
+
+## Full scenario run (RT-01 to RT-172, E2E-01 to E2E-16)
+
+Full results are in `SCENARIO_RESULTS.md`; the test scripts are in `scenario-tests/`. Result of the final run on this branch:
+
+| | PASS | PARTIAL | FAIL | GAP |
+|---|---|---|---|---|
+| RT-01 to RT-172 | 140 | 18 | 10 | 4 |
+| E2E-01 to E2E-16 | 14 | 2 | 0 | 0 |
+
+The first full run (before these additions) gave 39 PASS, 64 PARTIAL, 63 FAIL for the RT set. The run drove the changes below, all built in `js/extras5.js` and related files: patient flags (pregnancy, infection control, fall risk, medico-legal, confidential chart with a reason to open), queue exceptions (skip and recall, left without being seen, cancel with reason, move to another doctor, priority with reason, doctor running late), prescribing safety (pregnancy, interaction, restricted-quantity and old-prescription checks), dispensing (counselling tick, look-alike check, substitute with a reason, batch recall quarantine), orders (cancel with reason, repeat-test reason, urgent mark), certificates, hospital transfer, verbal orders, covering doctor, wrong-chart correction, patient edit with history, branch transfer, deceased status, own consent at 18, vaccination with expiry check, UPI and card references with pending and failed states, invoice cancel, advance refund, credit notes, write-off with a different approver, claims with pre-authorisation and short settlement, corporate monthly invoice, incidents, equipment, complaints, month-end by branch and doctor share, stock count, cold-chain log, counter sale, audit search and export, access review, cross-clinic address guard, trial-end notice, and more.
+
+Still failing or partial after the final run: ABHA link and OTP lockout (RT-31), template defaults before sign (RT-73), renal and liver dose prompts (RT-78), outsourced-lab tracking (RT-93), partial panel results (RT-101), package pricing (RT-117), notices to clinics with acknowledgement (RT-156), two-person edit conflicts (RT-160), failed-save handling (RT-163), server time (RT-170), cheque clearance (RT-124), plan feature limits (RT-151), per-branch stock and billing (RT-148), and data surviving a browser refresh (RT-161). Several of these need the real backend rather than the prototype.
