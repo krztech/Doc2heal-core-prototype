@@ -46,7 +46,7 @@ function baseCfg(){return{
  forms:{letter:'',rx:'Standard (generic + brand + dose + duration)',consents:{},ops:[]},
  signoff:{items:{thr:false,so:false,tpl:false,dose:false},by:'',at:''},
  compliance:{owner:false,privacy:false,terms:false,name:''},
- stages:{},order:[1,2,3,4,5,6,7,8,9,10,11,12,13],audit:[],goLive:{checks:{fin:false,ops:false,tech:false,sec:false},note:''}}}
+ stages:{1:'done'},order:[1,2,3,4,5,6,7,8,9,10,11,12,13],audit:[],goLive:{checks:{fin:false,ops:false,tech:false,sec:false},note:''}}}
 
 /* ---------- derivation: the whole application from one config ---------- */
 function derive(c){
@@ -133,11 +133,14 @@ function derive(c){
 
 /* ---------- stages: dependencies, status, readiness ---------- */
 function stageSkipped(c,s){return s.skip&&s.skip(c)}
+const ALLERGY_CLASS={penicillin:['amoxicillin','amoxycillin','ampicillin','penicillin','cloxacillin','piperacillin','co-amoxiclav','amoxiclav','augmentin'],sulfa:['sulfamethoxazole','cotrimoxazole','co-trimoxazole','sulfasalazine'],sulpha:['sulfamethoxazole','cotrimoxazole','co-trimoxazole','sulfasalazine'],aspirin:['aspirin','acetylsalicylic'],nsaid:['ibuprofen','diclofenac','naproxen','aspirin','ketorolac'],cephalosporin:['cefixime','ceftriaxone','cefuroxime','cephalexin','cefpodoxime'],macrolide:['azithromycin','clarithromycin','erythromycin']};
+function allergyConflict(allergy,drug,generic){if(!allergy||/^(none|unknown|nil)$/i.test(allergy.trim()))return null;const hay=((drug||'')+' '+(generic||'')).toLowerCase();for(const a of allergy.toLowerCase().split(/[,;/]+/).map(x=>x.trim()).filter(Boolean)){if(hay.includes(a))return a;for(const k in ALLERGY_CLASS){if(a.includes(k)&&ALLERGY_CLASS[k].some(d=>hay.includes(d)))return a}}return null}
+const isCash=p=>String((p||{}).mode||'').toLowerCase()==='cash';
 function stageDone(c,n){const s=STAGES.find(x=>x.n===n);return stageSkipped(c,s)||c.stages[n]==='done'}
 function stageBlockers(c,n){const s=STAGES.find(x=>x.n===n);return s.needs.filter(m=>!stageDone(c,m)).map(m=>STAGES.find(x=>x.n===m).name)}
 function markReview(c,list){list.forEach(n=>{if(c.stages[n]==='done')c.stages[n]='review'})}
 function readiness(c,D){D=D||derive(c);const items=[];
- STAGES.filter(s=>s.n<13).forEach(s=>{if(!stageSkipped(c,s))items.push({ok:c.stages[s.n]==='done',n:s.n,t:'Stage '+s.n+': '+s.name+(c.stages[s.n]==='review'?' (needs review)':'')})});
+ STAGES.filter(s=>s.n>1&&s.n<13).forEach(s=>{if(!stageSkipped(c,s))items.push({ok:c.stages[s.n]==='done',n:s.n,t:'Stage '+s.n+': '+s.name+(c.stages[s.n]==='review'?' (needs review)':'')})});
  D.need.forEach(d=>items.push({ok:!!D.holder[d],n:7,t:'Duty has a holder: '+DUTIES[d]}));
  items.push({ok:c.profile.doctors.length>0&&c.staff.some(s=>s.role==='doctor'),n:9,t:'At least one doctor added as staff'});
  items.push({ok:c.staff.filter(s=>['doctor','nurse','pharm'].includes(s.role)).every(s=>s.verified),n:9,t:'Doctors, nurses and pharmacists verified'});
