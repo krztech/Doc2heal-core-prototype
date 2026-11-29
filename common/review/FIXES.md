@@ -139,3 +139,10 @@ The two partial scenarios are RT-161 (data does not survive a browser refresh, b
 Added in the last rounds: consumables that reduce stock, tube label check at the lab, restricted-register count with reasons, strips and loose tablets, scheduled price changes, daily waste checks with a signature, stock held per branch, platform renewals with two-person approval, junior and senior platform levels, password reset trail and account lock with shared-login detection, reminders that name each patient, patient reviews with a public reply, PAN and fire certificate in setup with real file type and size checks, a downloadable signed agreement, a wait-time alert setting, and larger touch targets.
 
 Still not possible in the prototype (needs the real build): a real sign-in so that one role cannot open another role's address (DH-018), data surviving a refresh, real SMS and WhatsApp delivery, and testing on Microsoft Edge and real devices.
+
+## Design system v1.0 and real logo
+- Tokens from "Docto Heal Design System" applied: Navy 700 #16215c, Teal 500 #14b8a6 with full text-contrast rules, neutrals, five status tones, Figtree (bundled in `fonts/`), exact type sizes, radii (nav 8, controls 10, cards 12, pill), flat bordered cards, press scale 0.98, 2 px teal focus ring, disabled at 45%.
+- Navy 800 sidebar (220 px) whose active item inverts to white; grey table header band; filter tabs fill Navy 800; chart colours from the navy and teal ramps.
+- Real `logo.png` and `logo-icon.png` (copied to `assets/`) replace the typed wordmark on the app bar, home page, patient screens and the favicon.
+- The design-system page (`#/ds`) now describes these tokens.
+- Scenario suite re-run after the restyle: no change (RT/E2E 182 pass, 2 partial, 4 gaps).
